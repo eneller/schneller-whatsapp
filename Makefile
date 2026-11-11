@@ -21,7 +21,7 @@ update-all:
 	go mod tidy
 
 deploy:
-	rsync $(NAME) jojo:$(NAME)
+	rsync --progress $(NAME) jojo:$(NAME)
 
 test-remote:
 	ssh jojo 'cd $(NAME) && ./vb.sh test'
